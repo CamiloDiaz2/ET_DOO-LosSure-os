@@ -13,4 +13,12 @@ public class ConexionDB {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
+public static void main(String[] args) {
+    try (Connection conn = obtenerConexion()) {
+        System.out.println("Conexion exitosa a database");
+    } catch (SQLException e) {
+        System.out.println("Error al conectar: " + e.getMessage());
+    }
+}
+
 }
