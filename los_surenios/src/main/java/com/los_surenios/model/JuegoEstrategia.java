@@ -4,6 +4,13 @@ public class JuegoEstrategia extends JuegoDeMesa {
     private int nivelComplejidad;
     private boolean requiereDados;
 
+    public JuegoEstrategia(int id, String codigo, String nombre, String editorial, String distribuidora, String descripcion,
+            int tarifaDiaria, int diasPrestamo, int nivelComplejidad, boolean requiereDados) {
+        super(id, codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo);
+        this.nivelComplejidad = nivelComplejidad;
+        this.requiereDados = requiereDados;
+    }
+
     public JuegoEstrategia(String codigo, String nombre, String editorial, String distribuidora, String descripcion,
             int tarifaDiaria, int diasPrestamo, int nivelComplejidad, boolean requiereDados) {
         super(codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo);

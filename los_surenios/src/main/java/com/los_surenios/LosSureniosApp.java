@@ -10,7 +10,7 @@ public class LosSureniosApp extends Application{
     @Override
     public void start(Stage stage) throws Exception {
         JuegoView juegoView = new JuegoView();
-        stage.setTitle("Los Sureños - Préstamos de jugos");
+        stage.setTitle("Los Sureños - Préstamos de juegos");
         stage.setScene(juegoView.crearEscena());
         stage.show();
     }

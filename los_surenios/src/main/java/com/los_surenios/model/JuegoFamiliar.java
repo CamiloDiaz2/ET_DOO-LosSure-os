@@ -4,13 +4,19 @@ public class JuegoFamiliar extends JuegoDeMesa {
     private int cantidadJugadores;
     private int edadMinimaRecomendada;
 
+    public JuegoFamiliar(int id, String codigo, String nombre, String editorial, String distribuidora, String descripcion,
+            int tarifaDiaria, int diasPrestamo, int cantidadJugadores, int edadMinimaRecomendada) {
+        super(id, codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo);
+        this.cantidadJugadores = cantidadJugadores;
+        this.edadMinimaRecomendada = edadMinimaRecomendada;
+    }
+
     public JuegoFamiliar(String codigo, String nombre, String editorial, String distribuidora, String descripcion,
             int tarifaDiaria, int diasPrestamo, int cantidadJugadores, int edadMinimaRecomendada) {
         super(codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo);
         this.cantidadJugadores = cantidadJugadores;
         this.edadMinimaRecomendada = edadMinimaRecomendada;
     }
-
     
     public int getCantidadJugadores() {
         return cantidadJugadores;

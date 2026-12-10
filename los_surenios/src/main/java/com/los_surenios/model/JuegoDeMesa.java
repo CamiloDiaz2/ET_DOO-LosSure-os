@@ -1,6 +1,7 @@
 package com.los_surenios.model;
 
 public abstract class JuegoDeMesa {
+    private int id;
     private String codigo;
     private String nombre;
     private String editorial;
@@ -9,8 +10,9 @@ public abstract class JuegoDeMesa {
     private int tarifaDiaria;
     private int diasPrestamo;
 
-    public JuegoDeMesa(String codigo, String nombre, String editorial, String distribuidora, String descripcion,
+    public JuegoDeMesa(int id, String codigo, String nombre, String editorial, String distribuidora, String descripcion,
             int tarifaDiaria, int diasPrestamo) {
+        this.id = id;
         this.codigo = codigo;
         this.nombre = nombre;
         this.editorial = editorial;
@@ -20,8 +22,9 @@ public abstract class JuegoDeMesa {
         this.diasPrestamo = diasPrestamo;
     }
 
-    public JuegoDeMesa(String nombre, String editorial, String distribuidora, String descripcion, int tarifaDiaria,
+    public JuegoDeMesa(String codigo, String nombre, String editorial, String distribuidora, String descripcion, int tarifaDiaria,
             int diasPrestamo) {
+        this.codigo = codigo;
         this.nombre = nombre;
         this.editorial = editorial;
         this.distribuidora = distribuidora;
@@ -30,6 +33,15 @@ public abstract class JuegoDeMesa {
         this.diasPrestamo = diasPrestamo;
     }
 
+    public abstract int calcularCostoTotalArriendo();
+    
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getCodigo() {
         return codigo;
@@ -85,7 +97,4 @@ public abstract class JuegoDeMesa {
     public void setDiasPrestamo(int diasPrestamo) {
         this.diasPrestamo = diasPrestamo;
     }
-
-    public abstract int calcularCostoTotalArriendo();
-
 }
