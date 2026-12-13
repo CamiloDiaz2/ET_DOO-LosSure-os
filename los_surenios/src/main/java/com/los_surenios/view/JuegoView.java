@@ -37,17 +37,31 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import oracle.sql.BOOLEAN;
 
 public class JuegoView {
     public Scene crearEscena() {
-        Label titulo = new Label("Los Sureños - Prestamos de juegos");
+        configurarTabla();
+        configurarFormulario();
+
+        Label titulo = new Label("Los sureños - Prestamos de juegos");
         titulo.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-        VBox arriba = new VBox(8, titulo);
-        arriba.setPadding(new Insets(12));
+        
+        txtBuscar.setPromptText("Buscar por nombre, codigo o editorial.");
+        txtBuscar.textProperty().addListener((obs, antes, ahora) -> filtrar(ahora));
+
+        VBox arriba = new VBox(8, titulo, txtBuscar);
+        arriba.setPadding(new Insets(6, 12, 6, 12));
+
+        lblEstado.setPadding(new Insets(6, 12, 6 ,12));
 
         BorderPane raiz = new BorderPane();
         raiz.setTop(arriba);
+        raiz.setCenter(tabla);
+        raiz.setRight(crearPanelFormulario());
+        raiz.setBottom(lblEstado);
+        BorderPane.setMargin(tabla, new Insets(0, 0, 0, 12));
+
+        cargar();
         return new Scene(raiz, 1250, 660);
     }
 
