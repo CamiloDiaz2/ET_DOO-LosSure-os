@@ -276,6 +276,10 @@ public class JuegoView {
     }
 
     private void limpiarFormulario() {
+        tabla.getSelectionModel().clearSelection();
+        seleccionado = null;
+        cmbTipo.setDisable(false);
+        
         cmbTipo.setValue(FAMILIAR);
         txtCodigo.clear();
         txtNombre.clear();
