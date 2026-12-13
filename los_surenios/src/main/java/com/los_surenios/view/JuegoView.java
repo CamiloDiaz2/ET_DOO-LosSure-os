@@ -224,7 +224,10 @@ public class JuegoView {
         btnNuevo.setOnAction(e -> limpiarFormulario());
         Button btnGuardar = new Button("Guardar");
         btnGuardar.setDefaultButton(true);
-        HBox botones = new HBox(8, btnNuevo, btnGuardar);
+        btnGuardar.setOnAction(e -> guardar());
+        Button btnEliminar = new Button("Eliminar");
+        btnEliminar.setOnAction(e -> eliminar());
+        HBox botones = new HBox(8, btnNuevo, btnGuardar, btnEliminar);
 
         VBox panel = new VBox(10,
             lblForm,
