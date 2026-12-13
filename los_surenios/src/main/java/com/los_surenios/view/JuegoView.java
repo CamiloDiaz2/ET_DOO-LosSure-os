@@ -279,7 +279,7 @@ public class JuegoView {
         tabla.getSelectionModel().clearSelection();
         seleccionado = null;
         cmbTipo.setDisable(false);
-        
+
         cmbTipo.setValue(FAMILIAR);
         txtCodigo.clear();
         txtNombre.clear();
@@ -348,7 +348,9 @@ public class JuegoView {
             limpiarFormulario();
             lblEstado.setText(eraNuevo ? "Juego guardado correctamente." : "Juego actualizado correctamente.");
         } else {
-            lblEstado.setText("No se pudo guardar el juego. Revisa los datos");
+            alerta(Alert.AlertType.WARNING,
+                "no se pudo guardar el juego.\n\n" + reglasDe(tipo)
+                + "\n\n Si los datos estan bien, revise la conexion con la base de datos");
         }
     }
 
