@@ -17,6 +17,7 @@ import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -77,7 +78,10 @@ public class JuegoView {
     private final Label lblEstado = new Label();
 
     private void configurarTabla() {
-        tabla.setItems(datos);
+        SortedList<JuegoDeMesa> ordenados = new SortedList<>(filtrados);
+        ordenados.comparatorProperty().bind(tabla.comparatorProperty());
+        tabla.setItems(ordenados);
+
         tabla.setPlaceholder(new Label("No hay juegos para mostrar"));
 
         tabla.getColumns().add(columnaTexto("Codigo", 80, JuegoDeMesa::getCodigo));
@@ -89,6 +93,14 @@ public class JuegoView {
         tabla.getColumns().add(columnaNumero("Dias", 55, JuegoDeMesa::getDiasPrestamo));
         tabla.getColumns().add(columnaTexto("Detalle", 210, this::detalleDe));
         tabla.getColumns().add(columnaMonto("Costo total", 95, JuegoDeMesa::calcularCostoTotalArriendo));
+
+        tabla.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> {
+            seleccionado = ahora;
+            cmbTipo.setDisable(ahora != null);
+            if (ahora != null) {
+                mostrarEnFormulario(ahora);
+            }
+        });
 
 
 
