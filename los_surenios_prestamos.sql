@@ -1,0 +1,23 @@
+DROP TABLE prestamos CASCADE CONSTRAINTS;
+
+CREATE TABLE prestamos (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id_socio NUMBER NOT NULL,
+    id_juego NUMBER NOT NULL,
+
+    CONSTRAINT FK_PRESTAMO_SOCIO
+    FOREIGN KEY (id_socio) REFERENCES socios(id),
+
+    CONSTRAINT FK_PRESTAMO_JUEGO
+    FOREIGN KEY (id_juego) REFERENCES juegos_de_mesa(id)
+);
+
+-- INSERTS Prestamos:
+INSERT INTO prestamos (id_socio, id_juego)
+VALUES (1, 1);
+
+COMMIT;
+
+SELECT *
+FROM prestamos
+ORDER BY id ASC;

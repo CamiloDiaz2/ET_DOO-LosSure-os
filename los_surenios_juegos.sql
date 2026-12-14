@@ -4,7 +4,7 @@ CREATE TABLE juegos_de_mesa (
     -- JuegoDeMesa
     id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     tipo VARCHAR2(20) NOT NULL,
-    codigo VARCHAR2(10) NOT NULL,
+    codigo VARCHAR2(10) NOT NULL UNIQUE,
     nombre VARCHAR2(80) NOT NULL,
     editorial VARCHAR2(50) NOT NULL,
     distribuidora VARCHAR2(50) NOT NULL,
