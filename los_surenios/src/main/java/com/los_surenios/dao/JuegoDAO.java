@@ -1,6 +1,5 @@
 package com.los_surenios.dao;
 
-import java.lang.reflect.Type;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -14,11 +13,9 @@ import com.los_surenios.model.JuegoEstrategia;
 import com.los_surenios.model.JuegoFamiliar;
 import com.los_surenios.model.JuegoRol;
 
-import oracle.jdbc.driver.parser.SqlEarley;
-
 public class JuegoDAO {
     public boolean guardar(JuegoDeMesa juego){
-        String sql = "INSERT INTO juegos_de_mesa(tipo, codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, " + "nivelComplejidad, requiereDados, cantidadJugadores, edadMinimaRecomendada, cantidadDados, cantidadPersonajes)" + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO juegos_de_mesa(tipo, codigo, nombre, editorial, distribuidora, descripcion, tarifa_diaria, dias_prestamo, " + "nivel_complejidad, requiere_dados, cantidad_jugadores, edad_minima_recomendada, cantidad_dados, cantidad_personajes)" + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)){
 
@@ -63,7 +60,7 @@ public class JuegoDAO {
     
     public ArrayList<JuegoDeMesa> obtenerTodos() {
         ArrayList<JuegoDeMesa> listaJuegos = new ArrayList<>();
-        String sql = "SELECT * FROM juegosDeMesa ORDER BY id";
+        String sql = "SELECT * FROM juegos_de_mesa ORDER BY id";
 
         try (Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql);
@@ -77,24 +74,23 @@ public class JuegoDAO {
                     String editorial = rs.getString("editorial");
                     String distribuidora = rs.getString("distribuidora");
                     String descripcion = rs.getString("descripcion");
-                    int tarifaDiaria = rs.getInt("tarifaDiaria");
-                    int diasPrestamo = rs.getInt("diasPrestamo");
+                    int tarifaDiaria = rs.getInt("tarifa_diaria");
+                    int diasPrestamo = rs.getInt("dias_prestamo");
 
                     if ("ESTRATEGIA".equalsIgnoreCase(tipo)) {
-                        int nivelComplejidad = rs.getInt("nivelComplejidad");
-                        boolean requiereDados = "S".equalsIgnoreCase(rs.getString("requiereDados"));
-                        listaJuegos.add(new JuegoEstrategia(codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, nivelComplejidad, requiereDados));
+                        int nivelComplejidad = rs.getInt("nivel_complejidad");
+                        boolean requiereDados = "S".equalsIgnoreCase(rs.getString("requiere_dados"));
+                        listaJuegos.add(new JuegoEstrategia(id, codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, nivelComplejidad, requiereDados));
 
-                    }else if ("FAMILAR".equalsIgnoreCase(tipo)) {
-                        int cantidadJugadores = rs.getInt("cantidadJugadores");
-                        int edadMinimaRecomendada = rs.getInt("edadMinimaRecomendada");
-                        listaJuegos.add(new JuegoFamiliar(codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, cantidadJugadores, edadMinimaRecomendada));
+                    }else if ("FAMILIAR".equalsIgnoreCase(tipo)) {
+                        int cantidadJugadores = rs.getInt("cantidad_jugadores");
+                        int edadMinimaRecomendada = rs.getInt("edad_minima_recomendada");
+                        listaJuegos.add(new JuegoFamiliar(id, codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, cantidadJugadores, edadMinimaRecomendada));
                         
                     }else if ("ROL".equalsIgnoreCase(tipo)) {
-                        int cantidadDados = rs.getInt("cantidadDados");
-                        int cantidadPersonajes = rs.getInt("cantidadPersonajes");
-                        listaJuegos.add(new JuegoRol(codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, cantidadDados, cantidadPersonajes));
-                        
+                        int cantidadDados = rs.getInt("cantidad_dados");
+                        int cantidadPersonajes = rs.getInt("cantidad_personajes");
+                        listaJuegos.add(new JuegoRol(id, codigo, nombre, editorial, distribuidora, descripcion, tarifaDiaria, diasPrestamo, cantidadDados, cantidadPersonajes));
                     }
 
                 }
@@ -107,7 +103,7 @@ public class JuegoDAO {
     }
 
     public boolean actualizar(JuegoDeMesa juego) {
-        String sql = "UPDATE juegosDeMesa SET tipo= ?, codigo= ?, nombre= ?, editorial= ?, distribuidora= ?, descripcion= ?, tarifaDiaria= ?, diasPrestamo= ?, " + "nivelComplejidad= ?, requiereDados= ?, cantidadJugadores= ?, edadMinimaRecomendada= ?, cantidadDados= ?, cantidadPersonajes= ?" + "WHERE id= ?";
+        String sql = "UPDATE juegos_de_mesa SET tipo= ?, codigo= ?, nombre= ?, editorial= ?, distribuidora= ?, descripcion= ?, tarifa_diaria= ?, dias_prestamo= ?, " + "nivel_complejidad= ?, requiere_dados= ?, cantidad_jugadores= ?, edad_minima_recomendada= ?, cantidad_dados= ?, cantidad_personajes= ?" + "WHERE id= ?";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -152,7 +148,7 @@ public class JuegoDAO {
     }
 
     public boolean eliminar(int id) {
-        String sql = "DELETE FROM juegosDeMesa WHERE id = ?";
+        String sql = "DELETE FROM juegos_de_mesa WHERE id = ?";
         try(Connection conn = ConexionDB.obtenerConexion();
             PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, id);

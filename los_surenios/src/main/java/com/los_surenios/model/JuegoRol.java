@@ -35,7 +35,12 @@ public class JuegoRol extends JuegoDeMesa {
     }
 
     @Override
-    public int calcularCostoTotalArriendo() {
-        return (getTarifaDiaria()*getDiasPrestamo())+(cantidadDados*250);
+    public int obtenerCostoTotal() {
+        return (getTarifaDiaria() * getDiasPrestamo()) + (cantidadDados * 250);
+    }
+
+    @Override
+    public String getTipo() {
+        return "ROL";
     }
 }

@@ -35,9 +35,12 @@ public class JuegoFamiliar extends JuegoDeMesa {
     }
 
     @Override
-    public int calcularCostoTotalArriendo() {
-        return (getTarifaDiaria()* getDiasPrestamo())+ (cantidadJugadores*100);
+    public int obtenerCostoTotal() {
+        return (getTarifaDiaria() * getDiasPrestamo()) + (cantidadJugadores * 100);
     }
 
-    
+    @Override
+    public String getTipo() {
+        return "FAMILIAR";
+    }
 }

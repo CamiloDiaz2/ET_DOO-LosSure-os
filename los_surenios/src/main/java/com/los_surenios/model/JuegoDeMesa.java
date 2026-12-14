@@ -1,6 +1,6 @@
 package com.los_surenios.model;
 
-public abstract class JuegoDeMesa {
+public abstract class JuegoDeMesa implements CostoPago {
     private int id;
     private String codigo;
     private String nombre;
@@ -33,7 +33,7 @@ public abstract class JuegoDeMesa {
         this.diasPrestamo = diasPrestamo;
     }
 
-    public abstract int calcularCostoTotalArriendo();
+    public abstract String getTipo();
     
     public int getId() {
         return id;
